@@ -21,6 +21,45 @@
       "prefix": "alc",
       "architect": {
         "build": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "cacheExternalArtifacts": true,
+            "tsConfig": "projects/mfe1/tsconfig.federation.json"
+          },
+          "configurations": {
+            "production": {
+              "target": "mfe1:esbuild:production"
+            },
+            "development": {
+              "target": "mfe1:esbuild:development",
+              "dev": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-architects/native-federation:build",
+          "options": {
+            "target": "mfe1:serve-original:development",
+            "tsConfig": "projects/mfe1/tsconfig.federation.json",
+            "rebuildDelay": 500,
+            "cacheExternalArtifacts": true,
+            "dev": true,
+            "devServer": true,
+            "port": 0
+          }
+        },
+        "test": {
+          "builder": "@angular/build:unit-test"
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": ["projects/mfe1/**/*.ts", "projects/mfe1/**/*.html"],
+            "eslintConfig": "projects/mfe1/eslint.config.js"
+          }
+        },
+        "esbuild": {
           "builder": "@angular/build:application",
           "options": {
             "browser": "projects/mfe1/src/main.ts",
@@ -31,7 +70,8 @@
                 "input": "projects/mfe1/public"
               }
             ],
-            "styles": ["projects/mfe1/src/styles.css"]
+            "styles": ["projects/mfe1/src/styles.css"],
+            "polyfills": ["es-module-shims"]
           },
           "configurations": {
             "production": {
@@ -57,26 +97,19 @@
           },
           "defaultConfiguration": "production"
         },
-        "serve": {
+        "serve-original": {
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "mfe1:build:production"
+              "buildTarget": "mfe1:esbuild:production"
             },
             "development": {
-              "buildTarget": "mfe1:build:development"
+              "buildTarget": "mfe1:esbuild:development"
             }
           },
-          "defaultConfiguration": "development"
-        },
-        "test": {
-          "builder": "@angular/build:unit-test"
-        },
-        "lint": {
-          "builder": "@angular-eslint/builder:lint",
+          "defaultConfiguration": "development",
           "options": {
-            "lintFilePatterns": ["projects/mfe1/**/*.ts", "projects/mfe1/**/*.html"],
-            "eslintConfig": "projects/mfe1/eslint.config.js"
+            "port": 4201
           }
         }
       }
