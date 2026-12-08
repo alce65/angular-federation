@@ -8,7 +8,15 @@ export default withNativeFederation({
 
   //shareScope: autoShareScope({level: 'minor'}),
 
-  shared: fromPackageJson().patch(['@angular/*'], { includeSecondaries: { keepAll: true } }),
+  shared: fromPackageJson()
+  .patch(['@angular/*'], { includeSecondaries: { keepAll: true } })
+  .override({
+    'shared-lib': {
+      singleton: true,
+      strictVersion: true,
+      requiredVersion: '0.0.1',
+    }
+  }),
 
   //sharedMappings: mappingsFromWorkspace({ singleton: true }).filter(['@my-org/*']).get(),
 
