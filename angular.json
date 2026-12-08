@@ -7,5 +7,41 @@
     "schematicCollections": ["angular-eslint"]
   },
   "newProjectRoot": "projects",
-  "projects": {}
+  "projects": {
+    "shared-lib": {
+      "projectType": "library",
+      "root": "projects/shared-lib",
+      "sourceRoot": "projects/shared-lib",
+      "prefix": "alc",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "projects/shared-lib/tsconfig.lib.json"
+          },
+          "configurations": {
+            "production": {},
+            "development": {
+              "compilationMode": "full",
+              "declarationMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/shared-lib/tsconfig.spec.json"
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": ["projects/shared-lib/**/*.ts", "projects/shared-lib/**/*.html"],
+            "eslintConfig": "projects/shared-lib/eslint.config.js"
+          }
+        }
+      }
+    }
+  }
 }
