@@ -3,3 +3,4 @@
  */
 
 export * from './lib/shared-lib';
+export * from './lib/services/shared-store';
