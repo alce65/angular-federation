@@ -1,4 +1,11 @@
-import { Service } from '@angular/core';
+import { inject, InjectionToken, Service } from '@angular/core';
+
+export const TimeServiceToken = new InjectionToken<{
+  getTime(): number;
+}>('TimeService', {
+  providedIn: 'root',
+  factory: () => inject(TimeService),
+});
 
 @Service()
 export class TimeService {

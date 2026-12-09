@@ -7,7 +7,12 @@ export default withNativeFederation({
   name: 'mfe1',
 
   exposes: {
-    './Component': './projects/mfe1/src/app/app.ts',
+    // Exporta el componente
+    './Component': './projects/mfe1/src/app/components/mfe1-home-page/mfe1-home-page.ts',
+    // Exporta la rutas
+    './Routes': './projects/mfe1/src/app/app.routes.ts',
+    // Exporta el servicio y su token de inyección
+    './TimeServiceToken': './projects/mfe1/src/app/services/time.service.ts',
   },
 
   //shareScope: autoShareScope({level: 'minor'}),
