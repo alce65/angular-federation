@@ -1,24 +1,28 @@
 import { loadRemoteModule } from '@angular-architects/native-federation';
-import { Routes } from '@angular/router';
+import { Route, Routes } from '@angular/router';
 import { TimeService } from './services/time.service';
-import { Type, InjectionToken } from '@angular/core';
+import { InjectionToken } from '@angular/core';
 
-interface Mfe1Module {
-  App: Type<unknown>;
-  TimeServiceToken: InjectionToken<{ getTime(): number }>;
-}
 
 export const routes: Routes = [
   {
       path: '',
       loadChildren: async (): Promise<Routes> => {
-        const { App, TimeServiceToken } =
-          await loadRemoteModule<Mfe1Module>('mfe1', './Component');
+        const { routes: childRoutes,  } =
+          await loadRemoteModule<{
+            routes: Route[];
+          }>('mfe1', './Routes');
+
+        const {TimeServiceToken} = 
+          await loadRemoteModule<{
+            TimeServiceToken: InjectionToken<{ getTime(): number }>;
+          }>('mfe1', './TimeServiceToken');
 
         return [
           {
             path: '',
-            component: App,
+            data: { title: 'Shell Children' },
+            children: childRoutes,
             providers: [{ provide: TimeServiceToken, useExisting: TimeService }],
           },
         ];

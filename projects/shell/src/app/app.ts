@@ -1,11 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
-import { TimeService } from './services/time.service';
-import { LoadInfo } from './components/load-info/load-info';
 import { RouterOutlet } from '@angular/router';
-
+import { TimeService } from './services/time.service';
+import { LoadModule } from './components/load-module/load-module';
+import { LoadInfo } from './components/load-info/load-info';
 
 @Component({
-  imports: [LoadInfo, RouterOutlet],
+  imports: [RouterOutlet, LoadInfo, LoadModule],
   selector: 'alc-root',
   styles: `
     .main-container {
@@ -22,7 +22,16 @@ import { RouterOutlet } from '@angular/router';
     <h1>Hello, {{ title() }}</h1>
     <p>Time: {{ timeService.getTime() }}</p>
     <alc-load-info />
-    <router-outlet />
+    <main class="main-container">
+      <section>
+        <p>Route loaded module</p>
+        <router-outlet />
+      </section>
+      <section>
+        <p>Dynamic module</p>
+        <alc-load-module />
+      </section>
+    </main>
   `,
 })
 export class App {
