@@ -1,17 +1,27 @@
 import { Component, inject, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
 import { TimeService } from './services/time.service';
-import { ShellInfo } from './components/shell-info/shell-info';
+import { LoadInfo } from './components/load-info/load-info';
+import { RouterOutlet } from '@angular/router';
+
 
 @Component({
-  imports: [RouterOutlet, ShellInfo],
+  imports: [LoadInfo, RouterOutlet],
   selector: 'alc-root',
-  styles: [],
+  styles: `
+    .main-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    section {
+      border: 1px solid black;
+      padding: 1rem;
+    }
+  `,
   template: `
     <h1>Hello, {{ title() }}</h1>
     <p>Time: {{ timeService.getTime() }}</p>
-    <alc-shell-info />
-
+    <alc-load-info />
     <router-outlet />
   `,
 })
