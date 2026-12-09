@@ -5,6 +5,8 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "install:lib": "npm install ./vendor/shared-lib-0.0.1.tgz",
+    "build:deploy:mfe1": "npm run install:lib && npm run build mfe1",
     "watch": "ng build --watch --configuration development",
     "lint": "ng lint",
     "test": "ng test"
